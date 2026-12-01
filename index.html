@@ -1,0 +1,789 @@
+
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>SANTE | Treinamentos e Medicina Ocupacional</title>
+
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Outfit:wght@300;400;500;600;700;800;900&family=DM+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+
+<style>
+:root{
+  --green:#16834b;
+  --green-dark:#075b35;
+  --green-deep:#063c28;
+  --lime:#b9e66a;
+  --white:#ffffff;
+  --paper:#f5f8f4;
+  --gray:#66736b;
+  --ink:#17271e;
+  --line:#dce7de;
+}
+
+*{margin:0;padding:0;box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{font-family:'DM Sans',sans-serif;color:var(--ink);overflow-x:hidden;background:white}
+a{text-decoration:none;color:inherit}
+img{display:block;width:100%;height:100%;object-fit:cover}
+.container{width:min(1300px,91%);margin:auto}
+
+/* HEADER */
+header{
+  position:absolute;top:0;left:0;width:100%;z-index:20;
+  padding:25px 0;color:white;
+}
+.nav{display:flex;justify-content:space-between;align-items:center}
+.logo{
+  font-family:'Outfit',sans-serif;font-size:27px;font-weight:900;
+  letter-spacing:-1.5px;line-height:1;
+}
+.logo span{color:var(--lime)}
+.logo small{
+  display:block;font-family:'DM Sans';font-size:8px;
+  letter-spacing:3px;font-weight:700;margin-top:7px;
+}
+.nav-links{display:flex;align-items:center;gap:30px;font-size:12px;font-weight:700}
+.nav-links a{transition:.25s}
+.nav-links a:hover{color:var(--lime)}
+.nav-contact{
+  background:var(--lime);color:var(--green-deep);
+  padding:14px 20px;border-radius:3px;
+}
+.nav-contact:hover{background:white;color:var(--green-deep)!important}
+.menu-btn{display:none;background:none;border:0;color:white;font-size:28px}
+
+/* HERO */
+.hero{
+  min-height:790px;background:var(--green-deep);color:white;
+  position:relative;display:flex;align-items:center;
+  overflow:hidden;padding:145px 0 80px;
+}
+.hero:before{
+  content:"S";position:absolute;right:-40px;top:20px;
+  font-family:'Outfit';font-weight:900;font-size:650px;
+  line-height:1;color:rgba(255,255,255,.035);
+}
+.hero-grid{
+  display:grid;grid-template-columns:.85fr 1.15fr;
+  gap:55px;align-items:center;position:relative;z-index:2;
+}
+.hero-label{
+  display:inline-flex;align-items:center;gap:10px;
+  color:var(--lime);font-size:10px;letter-spacing:2.5px;
+  font-weight:800;text-transform:uppercase;
+}
+.hero-label:before{
+  content:"";width:25px;height:3px;background:var(--lime);
+}
+.hero h1{
+  font-family:'Outfit';font-size:clamp(48px,6vw,82px);
+  font-weight:800;line-height:.99;letter-spacing:-4px;
+  margin:28px 0;
+}
+.hero h1 span{color:var(--lime)}
+.hero-copy p{
+  color:rgba(255,255,255,.77);font-size:15px;
+  line-height:1.9;max-width:450px;margin-bottom:34px;
+}
+.button{
+  display:inline-flex;align-items:center;gap:20px;
+  padding:17px 23px;background:var(--lime);
+  color:var(--green-deep);font-size:11px;
+  font-weight:800;letter-spacing:.5px;transition:.3s;
+}
+.button:hover{background:white;transform:translateY(-4px)}
+.button span{font-size:20px}
+
+.hero-art{height:535px;position:relative}
+.hero-main{
+  position:absolute;right:0;top:0;width:82%;height:440px;
+  overflow:hidden;border-radius:4px 4px 70px 4px;
+}
+.hero-main img{object-position:center}
+.hero-small{
+  position:absolute;left:0;bottom:0;width:42%;height:220px;
+  border:8px solid var(--green-deep);overflow:hidden;z-index:2;
+}
+.hero-small img{object-position:center}
+.hero-note{
+  position:absolute;right:0;bottom:17px;background:var(--lime);
+  color:var(--green-deep);padding:18px 22px;z-index:3;
+  font-size:10px;font-weight:900;letter-spacing:1px;
+}
+
+/* TICKER */
+.ticker{
+  background:var(--lime);color:var(--green-deep);
+  padding:17px 0;overflow:hidden;
+}
+.ticker-track{
+  display:flex;justify-content:space-around;gap:35px;
+  white-space:nowrap;font-family:'Outfit';font-size:13px;
+  font-weight:800;letter-spacing:1px;text-transform:uppercase;
+}
+.ticker-track span:after{
+  content:"✳";margin-left:35px;font-size:15px;
+}
+
+/* INTRO */
+.intro{padding:110px 0;background:white}
+.intro-grid{
+  display:grid;grid-template-columns:.8fr 1.2fr;gap:80px;
+  align-items:start;
+}
+.overline{
+  color:var(--green);font-size:10px;font-weight:800;
+  letter-spacing:2.5px;text-transform:uppercase;
+}
+.intro h2{
+  font-family:'Outfit';font-size:clamp(36px,4.6vw,59px);
+  line-height:1.08;letter-spacing:-2.5px;color:var(--green-deep);
+  margin-top:20px;
+}
+.intro-copy p{
+  font-size:15px;line-height:1.95;color:var(--gray);
+  margin-bottom:20px;
+}
+.intro-copy strong{color:var(--green-dark)}
+.intro-mark{
+  display:inline-block;background:var(--green);
+  width:65px;height:5px;margin-top:15px;
+}
+
+/* ÁREAS */
+.areas{background:var(--paper);padding:100px 0}
+.areas-head{
+  display:flex;justify-content:space-between;align-items:end;
+  gap:30px;margin-bottom:50px;
+}
+.areas-head h2{
+  font-family:'Outfit';font-size:clamp(36px,4.5vw,58px);
+  line-height:1.05;letter-spacing:-2.5px;color:var(--green-deep);
+  margin-top:15px;
+}
+.areas-head p{max-width:370px;color:var(--gray);font-size:13px;line-height:1.9}
+.areas-grid{
+  display:grid;grid-template-columns:repeat(3,1fr);gap:18px;
+}
+.area-card{
+  background:white;min-height:420px;position:relative;
+  overflow:hidden;display:flex;flex-direction:column;
+}
+.area-image{height:225px;overflow:hidden}
+.area-image img{transition:transform .7s}
+.area-card:hover .area-image img{transform:scale(1.07)}
+.area-content{padding:25px 25px 30px}
+.area-index{
+  color:var(--green);font-size:10px;font-weight:800;
+  letter-spacing:2px;
+}
+.area-content h3{
+  font-family:'Outfit';font-size:22px;color:var(--green-deep);
+  margin:10px 0;
+}
+.area-content p{font-size:12px;line-height:1.8;color:var(--gray)}
+.area-content a{
+  display:inline-block;color:var(--green);font-size:11px;
+  font-weight:800;margin-top:18px;
+}
+
+/* TREINAMENTOS */
+.training{
+  background:var(--green);color:white;padding:100px 0;
+  overflow:hidden;
+}
+.training-grid{
+  display:grid;grid-template-columns:1fr 1fr;gap:75px;
+  align-items:center;
+}
+.training-photo{height:570px;position:relative}
+.training-photo img{
+  border-radius:3px 80px 3px 3px;object-position:center;
+}
+.training-photo:after{
+  content:"";position:absolute;bottom:-18px;right:-18px;
+  width:150px;height:150px;border:3px solid var(--lime);
+  z-index:0;pointer-events:none;
+}
+.training-copy{position:relative;z-index:2}
+.training-copy .overline{color:var(--lime)}
+.training-copy h2{
+  font-family:'Outfit';font-size:clamp(38px,4.5vw,58px);
+  line-height:1.05;letter-spacing:-2.8px;margin:24px 0;
+}
+.training-copy h2 span{color:var(--lime)}
+.training-copy p{
+  color:rgba(255,255,255,.8);font-size:14px;
+  line-height:1.9;margin-bottom:30px;
+}
+.training-list{list-style:none;margin:25px 0 35px}
+.training-list li{
+  padding:14px 0;border-bottom:1px solid rgba(255,255,255,.2);
+  font-size:13px;font-weight:600;
+}
+.training-list li:before{
+  content:"↗";color:var(--lime);font-size:17px;margin-right:13px;
+}
+
+/* MEDICINA */
+.health{padding:110px 0;background:white}
+.health-layout{
+  display:grid;grid-template-columns:1.1fr .9fr;gap:75px;
+  align-items:center;
+}
+.health-photo{height:590px;position:relative}
+.health-photo img{object-position:center}
+.health-tag{
+  position:absolute;bottom:25px;left:-20px;
+  background:var(--lime);color:var(--green-deep);
+  padding:20px 24px;font-family:'Outfit';font-size:14px;
+  font-weight:800;max-width:230px;
+}
+.health-copy .overline{color:var(--green)}
+.health-copy h2{
+  font-family:'Outfit';font-size:clamp(36px,4.3vw,55px);
+  line-height:1.08;letter-spacing:-2.5px;
+  color:var(--green-deep);margin:22px 0;
+}
+.health-copy p{
+  color:var(--gray);font-size:14px;line-height:1.9;margin-bottom:22px;
+}
+.health-services{
+  display:grid;grid-template-columns:1fr 1fr;gap:12px;margin-top:30px;
+}
+.health-services div{
+  background:var(--paper);padding:17px;
+  border-left:3px solid var(--green);
+  font-size:12px;font-weight:700;color:var(--green-deep);
+}
+
+/* PROCESSOS */
+.process{background:#edf4ed;padding:100px 0}
+.process-title{text-align:center;margin-bottom:60px}
+.process-title .overline{color:var(--green)}
+.process-title h2{
+  font-family:'Outfit';font-size:clamp(35px,4.5vw,55px);
+  color:var(--green-deep);letter-spacing:-2px;margin-top:15px;
+}
+.process-grid{
+  display:grid;grid-template-columns:repeat(4,1fr);gap:20px;
+}
+.process-item{
+  background:white;padding:30px 24px;min-height:225px;
+  border-bottom:4px solid var(--green);
+}
+.process-item .num{
+  font-family:'Outfit';font-size:37px;font-weight:800;color:var(--green);
+}
+.process-item h3{
+  font-family:'Outfit';font-size:18px;color:var(--green-deep);
+  margin:16px 0 10px;
+}
+.process-item p{font-size:12px;line-height:1.8;color:var(--gray)}
+
+/* FOTO FINAL */
+.final-image{
+  min-height:510px;position:relative;display:flex;
+  align-items:center;color:white;overflow:hidden;
+}
+.final-image>img{
+  position:absolute;inset:0;object-position:center 40%;
+}
+.final-image:after{
+  content:"";position:absolute;inset:0;
+  background:linear-gradient(90deg,rgba(5,51,31,.94),rgba(5,51,31,.48) 65%,rgba(5,51,31,.08));
+}
+.final-content{position:relative;z-index:2;padding:90px 0}
+.final-content .overline{color:var(--lime)}
+.final-content h2{
+  font-family:'Outfit';font-size:clamp(42px,5.5vw,70px);
+  line-height:1.04;letter-spacing:-3px;max-width:760px;
+  margin:24px 0 32px;
+}
+
+/* CTA */
+.contact{background:var(--lime);padding:75px 0}
+.contact-inner{
+  display:flex;justify-content:space-between;align-items:center;gap:30px;
+}
+.contact h2{
+  font-family:'Outfit';font-size:clamp(32px,4vw,49px);
+  color:var(--green-deep);letter-spacing:-2px;line-height:1.1;
+  max-width:720px;
+}
+.contact .button{background:var(--green-deep);color:white;white-space:nowrap}
+.contact .button:hover{background:var(--green)}
+
+/* FOOTER */
+footer{background:var(--green-deep);color:white;padding:55px 0 25px}
+.footer-top{
+  display:flex;justify-content:space-between;gap:40px;padding-bottom:45px;
+}
+.footer-brand p{
+  max-width:310px;color:rgba(255,255,255,.65);
+  font-size:12px;line-height:1.9;margin-top:18px;
+}
+.footer-cols{display:flex;gap:70px}
+.footer-cols h4{
+  font-size:10px;color:var(--lime);letter-spacing:1.5px;
+  margin-bottom:15px;text-transform:uppercase;
+}
+.footer-cols a,.footer-cols p{
+  display:block;font-size:12px;color:rgba(255,255,255,.72);
+  line-height:2.2;
+}
+.footer-bottom{
+  border-top:1px solid rgba(255,255,255,.17);
+  padding-top:22px;display:flex;justify-content:space-between;
+  gap:20px;color:rgba(255,255,255,.5);font-size:10px;
+}
+
+/* ANIMAÇÕES */
+.reveal{
+  opacity:0;transform:translateY(30px);
+  transition:opacity .8s ease,transform .8s ease;
+}
+.reveal.visible{opacity:1;transform:translateY(0)}
+.from-left{
+  opacity:0;transform:translateX(-35px);
+  transition:opacity .8s ease,transform .8s ease;
+}
+.from-left.visible{opacity:1;transform:translateX(0)}
+.delay{transition-delay:.15s}
+
+/* RESPONSIVO */
+@media(max-width:950px){
+  .hero-grid,.intro-grid,.training-grid,.health-layout{grid-template-columns:1fr}
+  .hero{padding-top:140px}
+  .hero-art{height:470px}
+  .intro-grid{gap:30px}
+  .training-grid,.health-layout{gap:50px}
+  .training-photo,.health-photo{height:450px}
+  .areas-grid{grid-template-columns:repeat(2,1fr)}
+  .process-grid{grid-template-columns:repeat(2,1fr)}
+}
+@media(max-width:650px){
+  header{padding:19px 0}
+  .menu-btn{display:block}
+  .nav-links{
+    display:none;position:absolute;top:70px;left:4.5%;width:91%;
+    background:white;color:var(--green-deep);padding:25px;
+    flex-direction:column;align-items:flex-start;gap:22px;
+    box-shadow:0 15px 35px #0002;
+  }
+  .nav-links.active{display:flex}
+  .nav-contact{color:var(--green-deep)}
+  .hero{min-height:auto;padding:120px 0 65px}
+  .hero h1{letter-spacing:-2.5px}
+  .hero-art{height:350px}
+  .hero-main{width:87%;height:290px}
+  .hero-small{height:145px;width:45%;border-width:5px}
+  .hero-note{font-size:8px;padding:12px}
+  .ticker-track{justify-content:flex-start;gap:20px;overflow:hidden}
+  .intro,.areas,.health,.process{padding:75px 0}
+  .intro-grid{gap:25px}
+  .areas-head{align-items:flex-start;flex-direction:column}
+  .areas-grid{grid-template-columns:1fr}
+  .area-card{min-height:0}
+  .area-image{height:240px}
+  .training{padding:75px 0}
+  .training-photo{height:340px}
+  .health-layout{gap:40px}
+  .health-photo{height:370px}
+  .health-tag{left:-5px;bottom:15px}
+  .health-services{grid-template-columns:1fr 1fr}
+  .process-grid{grid-template-columns:1fr}
+  .process-title{margin-bottom:35px}
+  .final-image{min-height:430px}
+  .final-content{padding:70px 0}
+  .final-content h2{letter-spacing:-2px}
+  .contact{padding:60px 0}
+  .contact-inner{align-items:flex-start;flex-direction:column}
+  .footer-top,.footer-cols{flex-direction:column;gap:30px}
+  .footer-bottom{flex-direction:column}
+}
+@media(prefers-reduced-motion:reduce){
+  *,*:before,*:after{scroll-behavior:auto!important;transition:none!important}
+}
+</style>
+</head>
+
+<body>
+
+<header>
+  <div class="container nav">
+    <a href="#inicio" class="logo">
+      SANTE<span>.</span>
+      <small>TREINAMENTOS E MEDICINA OCUPACIONAL</small>
+    </a>
+
+    <button class="menu-btn" aria-label="Abrir menu">☰</button>
+
+    <nav class="nav-links">
+      <a href="#inicio">Início</a>
+      <a href="#areas">Soluções</a>
+      <a href="#treinamentos">Treinamentos</a>
+      <a href="#medicina">Medicina ocupacional</a>
+      <a href="#contato" class="nav-contact">Solicite atendimento ↗</a>
+    </nav>
+  </div>
+</header>
+
+<main>
+
+<section class="hero" id="inicio">
+  <div class="container hero-grid">
+
+    <div class="hero-copy from-left">
+      <div class="hero-label">Saúde e segurança em primeiro lugar</div>
+
+      <h1>
+        Ambientes mais seguros. <span>Pessoas mais protegidas.</span>
+      </h1>
+
+      <p>
+        Treinamentos e medicina ocupacional para empresas que levam
+        a sério a saúde dos trabalhadores e a segurança das suas operações.
+      </p>
+
+      <a href="#contato" class="button">
+        CONHEÇA NOSSAS SOLUÇÕES <span>↗</span>
+      </a>
+    </div>
+
+    <div class="hero-art reveal">
+      <div class="hero-main">
+        <img
+          src="https://images.unsplash.com/photo-1504307651254-35680f356dfd?auto=format&fit=crop&w=1500&q=90"
+          alt="Profissionais trabalhando em uma obra com equipamentos de segurança"
+          fetchpriority="high">
+      </div>
+
+      <div class="hero-small">
+        <img
+          src="https://images.unsplash.com/photo-1581092160562-40aa08e78837?auto=format&fit=crop&w=900&q=90"
+          alt="Engenheiro em atividade técnica"
+        >
+      </div>
+
+      <div class="hero-note">PREVENÇÃO QUE FAZ A DIFERENÇA</div>
+    </div>
+
+  </div>
+</section>
+
+<div class="ticker">
+  <div class="container ticker-track">
+    <span>Saúde ocupacional</span>
+    <span>Segurança do trabalho</span>
+    <span>Treinamentos profissionais</span>
+    <span>Prevenção</span>
+  </div>
+</div>
+
+<section class="intro">
+  <div class="container intro-grid">
+
+    <div class="reveal">
+      <div class="overline">A SANTE</div>
+      <h2>Segurança não é detalhe. É parte da gestão.</h2>
+      <span class="intro-mark"></span>
+    </div>
+
+    <div class="intro-copy reveal delay">
+      <p>
+        Cuidar da saúde ocupacional e da segurança do trabalho é uma
+        responsabilidade que envolve pessoas, processos e resultados.
+      </p>
+      <p>
+        A <strong>SANTE Treinamentos e Medicina Ocupacional</strong>
+        oferece soluções para apoiar empresas na prevenção de riscos,
+        no acompanhamento da saúde dos colaboradores e na capacitação
+        das equipes.
+      </p>
+      <p>
+        Nosso objetivo é contribuir para ambientes de trabalho mais
+        seguros, organizados e preparados para os desafios de cada atividade.
+      </p>
+    </div>
+
+  </div>
+</section>
+
+<section class="areas" id="areas">
+  <div class="container">
+
+    <div class="areas-head reveal">
+      <div>
+        <div class="overline">Nossas soluções</div>
+        <h2>Prevenção em<br>cada etapa.</h2>
+      </div>
+      <p>
+        Um conjunto de serviços para atender às necessidades de saúde
+        ocupacional, segurança do trabalho e capacitação profissional.
+      </p>
+    </div>
+
+    <div class="areas-grid">
+
+      <article class="area-card reveal">
+        <div class="area-image">
+          <img
+            src="https://images.unsplash.com/photo-1581093458791-9d42e3c3c8f7?auto=format&fit=crop&w=1000&q=85"
+            alt="Engenheiro analisando projeto técnico em ambiente industrial"
+            loading="lazy">
+        </div>
+        <div class="area-content">
+          <div class="area-index">01 / SAÚDE</div>
+          <h3>Medicina ocupacional</h3>
+          <p>Exames ocupacionais, ASO, PCMSO e acompanhamento da saúde dos trabalhadores.</p>
+          <a href="#contato">SAIBA MAIS ↗</a>
+        </div>
+      </article>
+
+      <article class="area-card reveal delay">
+        <div class="area-image">
+          <img
+            src="https://images.unsplash.com/photo-1517089596392-fb9a9033e05b?auto=format&fit=crop&w=1000&q=85"
+            alt="Trabalhador utilizando equipamentos de proteção em atividade em altura"
+            loading="lazy">
+        </div>
+        <div class="area-content">
+          <div class="area-index">02 / SEGURANÇA</div>
+          <h3>Segurança do trabalho</h3>
+          <p>Programas, documentos e avaliações técnicas voltados à prevenção de riscos ocupacionais.</p>
+          <a href="#contato">SAIBA MAIS ↗</a>
+        </div>
+      </article>
+
+      <article class="area-card reveal">
+        <div class="area-image">
+          <img
+            src="https://images.unsplash.com/photo-1552664730-d307ca884978?auto=format&fit=crop&w=1000&q=85"
+            alt="Equipe participando de treinamento e capacitação profissional"
+            loading="lazy">
+        </div>
+        <div class="area-content">
+          <div class="area-index">03 / CAPACITAÇÃO</div>
+          <h3>Treinamentos profissionais</h3>
+          <p>Capacitação de equipes para desenvolver conhecimento e práticas seguras no trabalho.</p>
+          <a href="#treinamentos">SAIBA MAIS ↗</a>
+        </div>
+      </article>
+
+    </div>
+  </div>
+</section>
+
+<section class="training" id="treinamentos">
+  <div class="container training-grid">
+
+    <div class="training-photo from-left">
+      <img
+        src="https://images.unsplash.com/photo-1503387762-592deb58ef4e?auto=format&fit=crop&w=1300&q=90"
+        alt="Engenheiros e profissionais da construção analisando projetos e estruturas"
+        loading="lazy">
+    </div>
+
+    <div class="training-copy reveal">
+      <div class="overline">Conhecimento que protege</div>
+      <h2>Treinar pessoas é fortalecer a <span>segurança.</span></h2>
+
+      <p>
+        A capacitação adequada prepara os profissionais para reconhecer
+        riscos, utilizar equipamentos corretamente e executar suas
+        atividades com mais segurança.
+      </p>
+
+      <ul class="training-list">
+        <li>NR-05 — CIPA</li>
+        <li>NR-06 — Equipamentos de Proteção Individual</li>
+        <li>NR-10 — Segurança em instalações elétricas</li>
+        <li>NR-12 — Segurança em máquinas e equipamentos</li>
+        <li>NR-18 — Segurança na construção</li>
+        <li>NR-35 — Trabalho em altura</li>
+      </ul>
+
+      <a href="#contato" class="button">CONSULTE OS TREINAMENTOS <span>↗</span></a>
+    </div>
+
+  </div>
+</section>
+
+<section class="health" id="medicina">
+  <div class="container health-layout">
+
+    <div class="health-photo reveal">
+      <img
+        src="https://images.unsplash.com/photo-1612349317150-e413f6a5b16d?auto=format&fit=crop&w=1300&q=90"
+        alt="Médico profissional em ambiente de atendimento"
+        loading="lazy">
+      <div class="health-tag">Saúde do trabalhador em foco.</div>
+    </div>
+
+    <div class="health-copy reveal delay">
+      <div class="overline">Medicina ocupacional</div>
+      <h2>A saúde dos colaboradores também faz parte da estratégia.</h2>
+
+      <p>
+        O acompanhamento ocupacional contribui para uma gestão mais
+        organizada da saúde dos trabalhadores, respeitando as
+        características e necessidades de cada atividade profissional.
+      </p>
+
+      <p>
+        A SANTE auxilia empresas na realização dos exames e no
+        acompanhamento dos programas de saúde ocupacional.
+      </p>
+
+      <div class="health-services">
+        <div>Exames admissionais</div>
+        <div>Exames periódicos</div>
+        <div>Exames demissionais</div>
+        <div>Exames de retorno ao trabalho</div>
+        <div>PCMSO</div>
+        <div>ASO</div>
+      </div>
+    </div>
+
+  </div>
+</section>
+
+<section class="process">
+  <div class="container">
+
+    <div class="process-title reveal">
+      <div class="overline">Nosso compromisso</div>
+      <h2>Uma atuação que acompanha sua empresa.</h2>
+    </div>
+
+    <div class="process-grid">
+
+      <div class="process-item reveal">
+        <div class="num">01</div>
+        <h3>Entender</h3>
+        <p>Conhecer as atividades, os riscos e as necessidades da empresa.</p>
+      </div>
+
+      <div class="process-item reveal delay">
+        <div class="num">02</div>
+        <h3>Planejar</h3>
+        <p>Identificar as soluções e os serviços adequados para cada realidade.</p>
+      </div>
+
+      <div class="process-item reveal">
+        <div class="num">03</div>
+        <h3>Capacitar</h3>
+        <p>Preparar os profissionais para atuar com conhecimento e segurança.</p>
+      </div>
+
+      <div class="process-item reveal delay">
+        <div class="num">04</div>
+        <h3>Acompanhar</h3>
+        <p>Contribuir para a continuidade das ações de saúde e prevenção.</p>
+      </div>
+
+    </div>
+  </div>
+</section>
+
+<section class="final-image">
+  <img
+    src="https://images.unsplash.com/photo-1504917595217-d4dc5ebe6122?auto=format&fit=crop&w=1900&q=90"
+    alt="Profissional utilizando equipamentos de proteção em ambiente de trabalho industrial"
+    loading="lazy">
+
+  <div class="container final-content reveal">
+    <div class="overline">SANTE Treinamentos e Medicina Ocupacional</div>
+    <h2>Empresas mais preparadas. Pessoas mais seguras.</h2>
+    <a href="#contato" class="button">FALE COM A SANTE <span>↗</span></a>
+  </div>
+</section>
+
+<section class="contact" id="contato">
+  <div class="container contact-inner reveal">
+    <h2>Vamos construir um ambiente de trabalho mais seguro?</h2>
+
+    <a href="https://wa.me/5500000000000" class="button" target="_blank" rel="noopener">
+      SOLICITAR ATENDIMENTO <span>↗</span>
+    </a>
+  </div>
+</section>
+
+</main>
+
+<footer>
+  <div class="container">
+
+    <div class="footer-top">
+      <div class="footer-brand">
+        <a href="#inicio" class="logo">SANTE<span>.</span>
+          <small>TREINAMENTOS E MEDICINA OCUPACIONAL</small>
+        </a>
+        <p>
+          Saúde ocupacional, segurança do trabalho e capacitação
+          profissional para empresas.
+        </p>
+      </div>
+
+      <div class="footer-cols">
+        <div>
+          <h4>Navegação</h4>
+          <a href="#inicio">Início</a>
+          <a href="#areas">Soluções</a>
+          <a href="#treinamentos">Treinamentos</a>
+          <a href="#medicina">Medicina ocupacional</a>
+        </div>
+
+        <div>
+          <h4>Contato</h4>
+          <p>Telefone: inserir telefone</p>
+          <p>E-mail: inserir e-mail</p>
+          <p>Endereço: inserir endereço</p>
+        </div>
+      </div>
+    </div>
+
+    <div class="footer-bottom">
+      <span>© 2026 SANTE Treinamentos e Medicina Ocupacional.</span>
+      <span>Saúde, prevenção e segurança.</span>
+    </div>
+
+  </div>
+</footer>
+
+<script>
+const menuButton=document.querySelector('.menu-btn');
+const menu=document.querySelector('.nav-links');
+
+menuButton.addEventListener('click',()=>{
+  menu.classList.toggle('active');
+  menuButton.textContent=menu.classList.contains('active')?'×':'☰';
+});
+
+document.querySelectorAll('.nav-links a').forEach(link=>{
+  link.addEventListener('click',()=>{
+    menu.classList.remove('active');
+    menuButton.textContent='☰';
+  });
+});
+
+const observer=new IntersectionObserver(entries=>{
+  entries.forEach(entry=>{
+    if(entry.isIntersecting){
+      entry.target.classList.add('visible');
+      observer.unobserve(entry.target);
+    }
+  });
+},{threshold:.12});
+
+document.querySelectorAll('.reveal,.from-left').forEach(el=>{
+  observer.observe(el);
+});
+</script>
+
+</body>
+</html>
